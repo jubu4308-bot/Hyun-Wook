@@ -1,0 +1,402 @@
+/* CSS Reset & Variables for Builder Dashboard */
+:root {
+    --builder-bg: #0b0f19;
+    --panel-bg: #151d30;
+    --panel-border: #222f4c;
+    --text-main: #f3f4f6;
+    --text-mute: #9ca3af;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-green: #10b981;
+    --accent-green-hover: #059669;
+    --input-bg: #0f172a;
+    --input-border: #1e293b;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    background-color: var(--builder-bg);
+    color: var(--text-main);
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header */
+header.builder-header {
+    height: 70px;
+    border-bottom: 1px solid var(--panel-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background-color: var(--panel-bg);
+    z-index: 10;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #3b82f6;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-action {
+    border: none;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* HTML 다운로드 버튼 */
+.export-btn {
+    background-color: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+.export-btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+/* 새 창으로 결과 보기 버튼 */
+.view-btn {
+    background-color: #374151;
+    color: #ffffff;
+    border: 1px solid #4b5563;
+}
+
+.view-btn:hover {
+    background-color: #4b5563;
+    transform: translateY(-1px);
+}
+
+/* 인쇄/출력 버튼 */
+.print-btn {
+    background-color: var(--accent-green);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+.print-btn:hover {
+    background-color: var(--accent-green-hover);
+    transform: translateY(-1px);
+}
+
+/* Workspace Grid */
+.workspace {
+    flex: 1;
+    display: flex;
+    height: calc(100vh - 70px);
+    overflow: hidden;
+}
+
+/* Left Side: Form Panel */
+.form-panel {
+    width: 45%;
+    min-width: 400px;
+    max-width: 550px;
+    border-right: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.panel-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    border-left: 4px solid var(--accent);
+    padding-left: 8px;
+    margin-bottom: 4px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-mute);
+}
+
+.input-text, .textarea {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-main);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    transition: var(--transition);
+}
+
+.input-text:focus, .textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.textarea {
+    height: 72px;
+    resize: none;
+}
+
+/* Profile Upload Area */
+.upload-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.preview-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--input-bg);
+    border: 2px solid var(--panel-border);
+}
+
+.file-upload-btn-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.file-upload-btn {
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+    background-color: var(--input-bg);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.file-upload-btn:hover {
+    border-color: var(--accent);
+    background-color: rgba(59, 130, 246, 0.05);
+}
+
+.file-upload-btn-wrapper input[type=file] {
+    font-size: 100px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Link Group Settings */
+.link-row {
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.link-row-header {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Theme Selector */
+.theme-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.theme-option {
+    background-color: var(--input-bg);
+    border: 2px solid var(--input-border);
+    color: var(--text-mute);
+    padding: 12px 6px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.theme-option:hover {
+    border-color: var(--accent);
+    color: var(--text-main);
+}
+
+.theme-option.active {
+    border-color: var(--accent);
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--text-main);
+}
+
+/* Right Side: Preview Panel */
+.preview-panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--builder-bg);
+    padding: 30px;
+    position: relative;
+}
+
+/* Device Mockup */
+.phone-mockup {
+    width: 360px;
+    height: 720px;
+    border: 10px solid #1e293b;
+    border-radius: 40px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    background-color: #ffffff;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.phone-mockup::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 20px;
+    background-color: #1e293b;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    z-index: 100;
+}
+
+/* Embed Preview Card Content */
+.preview-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+/* Mobile Tabs Controls */
+.mobile-tabs {
+    display: none;
+    height: 50px;
+    border-bottom: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+}
+
+.tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-mute);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tab-btn.active {
+    color: var(--text-main);
+    border-bottom: 2px solid var(--accent);
+}
+
+/* Media Queries for Mobile Responsive View */
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto;
+    }
+    .mobile-tabs {
+        display: flex;
+    }
+    .workspace {
+        height: calc(100vh - 120px);
+        flex-direction: column;
+    }
+    .form-panel, .preview-panel {
+        width: 100% !important;
+        max-width: none !important;
+        height: 100% !important;
+        border-right: none;
+        flex: none;
+    }
+    /* Switching Tab Visibility */
+    .form-panel.hidden, .preview-panel.hidden {
+        display: none !important;
+    }
+    .phone-mockup {
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .phone-mockup::before {
+        display: none;
+    }
+    .preview-panel {
+        padding: 0;
+    }
+    .header-actions {
+        gap: 6px;
+    }
+    .btn-action span {
+        display: none; /* Hide button text on mobile for small space */
+    }
+}

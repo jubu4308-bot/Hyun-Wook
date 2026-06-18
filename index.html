@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Link Card Builder | 모바일 링크 명함 제작기</title>
+    
+    <!-- Pretendard 웹폰트 연동 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    
+    <!-- 외부 CSS 스타일 파일 로드 -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- 빌더 탑 바 -->
+    <header class="builder-header">
+        <div class="logo">My Link Card</div>
+        <div class="header-actions">
+            <!-- 새 창으로 명함 확인 -->
+            <button class="btn-action view-btn" id="view-new-tab-btn" title="새 창으로 결과 보기">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                <span>새 창으로 보기</span>
+            </button>
+            
+            <!-- 인쇄/PDF 저장 -->
+            <button class="btn-action print-btn" id="print-card-btn" title="결과물 인쇄 / PDF 저장">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                <span>인쇄 / PDF 출력</span>
+            </button>
+
+            <!-- HTML 파일로 저장 -->
+            <button class="btn-action export-btn" id="export-html-btn" title="순수 HTML 파일 다운로드">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>HTML 다운로드</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 모바일 탭 헤더 (모바일 전용) -->
+    <div class="mobile-tabs">
+        <button class="tab-btn active" id="tab-edit-btn">정보 편집</button>
+        <button class="tab-btn" id="tab-preview-btn">실시간 미리보기</button>
+    </div>
+
+    <!-- 메인 워크스페이스 -->
+    <div class="workspace">
+        
+        <!-- 좌측: 설정 폼 패널 -->
+        <section class="form-panel" id="form-panel-element">
+            
+            <div>
+                <h2 class="panel-title">기본 프로필 정보</h2>
+            </div>
+            
+            <!-- 프로필 이미지 업로드 -->
+            <div class="form-group">
+                <span class="form-label">프로필 이미지</span>
+                <div class="upload-container">
+                    <img id="avatar-preview-img" class="preview-avatar" src="images/profile.png" alt="아바타 미리보기">
+                    <div class="file-upload-btn-wrapper">
+                        <button class="file-upload-btn">이미지 선택</button>
+                        <input type="file" id="profile-upload" accept="image/*">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 이름 및 직무 소개 -->
+            <div class="form-group">
+                <label class="form-label" for="input-name">이름 (타이틀)</label>
+                <input class="input-text" type="text" id="input-name" value="이민주 (Minju Lee)" placeholder="이름을 입력하세요">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="input-intro">한 줄 소개</label>
+                <textarea class="textarea" id="input-intro" placeholder="한 줄 소개 문구를 작성해 주세요.">브랜드의 가치를 발굴하고, 타겟의 마음을 움직이는 전략 중심의 프리랜서 마케터입니다.</textarea>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--panel-border); margin: 8px 0;">
+
+            <!-- 링크 버튼 관리 섹션 -->
+            <div>
+                <h2 class="panel-title">링크 버튼 관리</h2>
+            </div>
+
+            <!-- 버튼 1 (메인강조) -->
+            <div class="link-row">
+                <div class="link-row-header">
+                    <span>버튼 1 (메인 강조)</span>
+                </div>
+                <div class="form-group">
+                    <input class="input-text" type="text" id="btn1-text" value="노션 이력서" placeholder="버튼 라벨">
+                </div>
+                <div class="form-group">
+                    <input class="input-text" type="text" id="btn1-url" value="https://notion.so" placeholder="연동 URL">
+                </div>
+            </div>
+
+            <!-- 버튼 2 -->
+            <div class="link-row">
+                <div class="link-row-header">
+                    <span>버튼 2</span>
+                </div>
+                <div class="form-group">
+                    <input class="input-text" type="text" id="btn2-text" value="포트폴리오" placeholder="버튼 라벨">
+                </div>
+                <div class="form-group">
+                    <input class="input-text" type="text" id="btn2-url" value="https://drive.google.com" placeholder="연동 URL">
+                </div>
+            </div>
+
+            <!-- 버튼 3 -->
+            <div class="link-row">
+                <div class="link-row-header">
+                    <span>버튼 3</span>
+                </div>
+                <div class="form-group">
+                    <input class="input-text" type="text" id="btn3-text" value="오픈카카오톡 문의" placeholder="버튼 라벨">
+                </div>
+                <div class="form-group">
+                    <input class="input-text" type="text" id="btn3-url" value="https://open.kakao.com" placeholder="연동 URL">
+                </div>
+            </div>
+
+            <!-- 버튼 4 -->
+            <div class="link-row">
+                <div class="link-row-header">
+                    <span>버튼 4</span>
+                </div>
+                <div class="form-group">
+                    <input class="input-text" type="text" id="btn4-text" value="개인 블로그" placeholder="버튼 라벨">
+                </div>
+                <div class="form-group">
+                    <input class="input-text" type="text" id="btn4-url" value="https://blog.naver.com" placeholder="연동 URL">
+                </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--panel-border); margin: 8px 0;">
+
+            <!-- 테마 선택 -->
+            <div class="form-group">
+                <span class="form-label">명함 테마 스타일</span>
+                <div class="theme-selector">
+                    <div class="theme-option active" data-theme="charcoal">시크 차콜</div>
+                    <div class="theme-option" data-theme="dark">올 다크</div>
+                    <div class="theme-option" data-theme="classic">네오 클래식</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 우측: 모바일 기기 프리뷰 패널 -->
+        <section class="preview-panel hidden" id="preview-panel-element">
+            <div class="phone-mockup">
+                <!-- 렌더링될 실제 카드의 iframe -->
+                <iframe id="preview-frame" class="preview-frame"></iframe>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 외부 JS 스크립트 파일 로드 (defer 옵션으로 DOM 렌더링 후 실행 보장) -->
+    <script src="app.js" defer></script>
+</body>
+</html>
